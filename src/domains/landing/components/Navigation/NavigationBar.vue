@@ -77,16 +77,20 @@ const palette = useCommandPalette()
 
     <NavigationCommandPalette :open="palette.isOpen.value" @close="palette.close" />
 
-    <Transition name="menu-fade">
-      <NavigationMobileMenu
-        v-if="isOpen"
-        :id="MOBILE_MENU_ID"
-        :navigation="content.navigation"
-        :active-id="activeId"
-        :label="content.ui.mobileNav"
-        @navigate="close"
-      />
-    </Transition>
+    <!-- Teleported: the header has backdrop-filter, which would otherwise become the
+         containing block of this fixed overlay and clip it to the header height. -->
+    <Teleport to="body">
+      <Transition name="menu-fade">
+        <NavigationMobileMenu
+          v-if="isOpen"
+          :id="MOBILE_MENU_ID"
+          :navigation="content.navigation"
+          :active-id="activeId"
+          :label="content.ui.mobileNav"
+          @navigate="close"
+        />
+      </Transition>
+    </Teleport>
   </header>
 </template>
 
