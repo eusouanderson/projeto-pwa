@@ -1,14 +1,15 @@
 <script setup lang="ts">
 import BaseButton from '@/shared/components/ui/BaseButton.vue'
+import LanguageSwitcher from '../LanguageSwitcher/LanguageSwitcher.vue'
 import type { NavigationConfig } from '../../types/content'
 
-defineProps<{ id: string; navigation: NavigationConfig; activeId: string | null }>()
+defineProps<{ id: string; navigation: NavigationConfig; activeId: string | null; label: string }>()
 defineEmits<{ navigate: [] }>()
 </script>
 
 <template>
-  <div :id="id" class="menu" role="dialog" aria-modal="true" aria-label="Site navigation">
-    <nav class="menu__nav" aria-label="Mobile">
+  <div :id="id" class="menu" role="dialog" aria-modal="true" :aria-label="label">
+    <nav class="menu__nav" :aria-label="label">
       <ul class="menu__list">
         <li v-for="(link, index) in navigation.links" :key="link.sectionId">
           <a
@@ -23,9 +24,12 @@ defineEmits<{ navigate: [] }>()
           </a>
         </li>
       </ul>
-      <BaseButton :href="navigation.cta.href" size="lg" @click="$emit('navigate')">{{
-        navigation.cta.label
-      }}</BaseButton>
+      <div class="menu__footer">
+        <BaseButton :href="navigation.cta.href" size="lg" @click="$emit('navigate')">{{
+          navigation.cta.label
+        }}</BaseButton>
+        <LanguageSwitcher />
+      </div>
     </nav>
   </div>
 </template>
@@ -47,6 +51,14 @@ defineEmits<{ navigate: [] }>()
   align-content: space-between;
   gap: var(--space-7);
   width: 100%;
+}
+
+.menu__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
 }
 
 .menu__list {

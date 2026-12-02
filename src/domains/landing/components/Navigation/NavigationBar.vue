@@ -3,17 +3,23 @@ import BaseButton from '@/shared/components/ui/BaseButton.vue'
 import BaseContainer from '@/shared/components/layout/BaseContainer.vue'
 import BaseIcon from '@/shared/components/ui/BaseIcon.vue'
 import { useScrollThreshold } from '@/shared/composables/useScrollThreshold'
-import { NAV_SCROLL_THRESHOLD, navigation } from '../../constants/navigation'
+import { NAV_SCROLL_THRESHOLD } from '../../constants/navigation-behavior'
 import { SECTION_ID } from '../../constants/section-ids'
 import { useActiveSection } from '../../composables/useActiveSection'
+import { useCommandPalette } from '../../composables/useCommandPalette'
+import { useLandingContent } from '../../composables/useLandingContent'
 import { useMobileMenu } from '../../composables/useMobileMenu'
+import LanguageSwitcher from '../LanguageSwitcher/LanguageSwitcher.vue'
+import NavigationCommandPalette from './NavigationCommandPalette.vue'
 import NavigationMobileMenu from './NavigationMobileMenu.vue'
 
 const MOBILE_MENU_ID = 'mobile-menu'
 
+const { content } = useLandingContent()
 const isScrolled = useScrollThreshold(NAV_SCROLL_THRESHOLD)
-const activeId = useActiveSection(navigation.links.map((link) => link.sectionId))
+const activeId = useActiveSection(Object.values(SECTION_ID).filter((id) => id !== SECTION_ID.hero))
 const { isOpen, close, toggle } = useMobileMenu()
+const palette = useCommandPalette()
 </script>
 
 <template>
@@ -22,16 +28,16 @@ const { isOpen, close, toggle } = useMobileMenu()
       <a
         class="nav__brand"
         :href="`#${SECTION_ID.hero}`"
-        aria-label="INTELLIGENT — back to top"
+        :aria-label="content.ui.backToTop"
         @click="close"
       >
         <span class="nav__mark" aria-hidden="true" />
-        {{ navigation.brand }}
+        {{ content.navigation.brand }}
       </a>
 
-      <nav class="nav__links" aria-label="Primary">
+      <nav class="nav__links" :aria-label="content.ui.primaryNav">
         <a
-          v-for="link in navigation.links"
+          v-for="link in content.navigation.links"
           :key="link.sectionId"
           class="nav__link"
           :class="{ 'nav__link--active': activeId === link.sectionId }"
@@ -42,8 +48,19 @@ const { isOpen, close, toggle } = useMobileMenu()
         </a>
       </nav>
 
+      <div class="nav__tools">
+        <button class="nav__palette" type="button" @click="palette.open">
+          <BaseIcon name="search" :size="14" />
+          <span>{{ content.palette.trigger }}</span>
+          <kbd>Ctrl K</kbd>
+        </button>
+        <LanguageSwitcher />
+      </div>
+
       <div class="nav__cta">
-        <BaseButton :href="navigation.cta.href">{{ navigation.cta.label }}</BaseButton>
+        <BaseButton :href="content.navigation.cta.href">{{
+          content.navigation.cta.label
+        }}</BaseButton>
       </div>
 
       <button
@@ -51,19 +68,22 @@ const { isOpen, close, toggle } = useMobileMenu()
         type="button"
         :aria-expanded="isOpen"
         :aria-controls="MOBILE_MENU_ID"
-        :aria-label="isOpen ? 'Close menu' : 'Open menu'"
+        :aria-label="isOpen ? content.ui.closeMenu : content.ui.openMenu"
         @click="toggle"
       >
         <BaseIcon :name="isOpen ? 'close' : 'menu'" :size="22" />
       </button>
     </BaseContainer>
 
+    <NavigationCommandPalette :open="palette.isOpen.value" @close="palette.close" />
+
     <Transition name="menu-fade">
       <NavigationMobileMenu
         v-if="isOpen"
         :id="MOBILE_MENU_ID"
-        :navigation="navigation"
+        :navigation="content.navigation"
         :active-id="activeId"
+        :label="content.ui.mobileNav"
         @navigate="close"
       />
     </Transition>
@@ -114,8 +134,37 @@ const { isOpen, close, toggle } = useMobileMenu()
 }
 
 .nav__links,
-.nav__cta {
+.nav__cta,
+.nav__palette {
   display: none;
+}
+
+.nav__tools {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-left: auto;
+  margin-right: var(--space-2);
+}
+
+.nav__palette {
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0.35rem 0.7rem;
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+  transition: color var(--duration-base) var(--ease-out);
+}
+
+.nav__palette:hover {
+  color: var(--color-text-primary);
+}
+
+.nav__palette kbd {
+  font-family: var(--font-mono);
+  color: var(--color-text-tertiary);
 }
 
 .nav__link {
@@ -159,7 +208,12 @@ const { isOpen, close, toggle } = useMobileMenu()
 @media (min-width: 56rem) {
   .nav__links {
     display: flex;
-    gap: var(--space-6);
+    gap: var(--space-5);
+    margin-left: var(--space-7);
+  }
+
+  .nav__palette {
+    display: inline-flex;
   }
 
   .nav__cta {

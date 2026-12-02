@@ -10,6 +10,11 @@ export const ICON_NAMES = [
   'menu',
   'close',
   'wifi-off',
+  'search',
+  'chevron-down',
+  'copy',
+  'check',
+  'info',
 ] as const
 
 export type IconName = (typeof ICON_NAMES)[number]

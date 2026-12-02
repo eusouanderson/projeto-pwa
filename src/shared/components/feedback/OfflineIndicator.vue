@@ -1,16 +1,15 @@
 <script setup lang="ts">
 import { useOnlineStatus } from '../../composables/useOnlineStatus'
-import BaseIcon from '../ui/BaseIcon.vue'
+import BaseBanner from '../ui/BaseBanner.vue'
+
+defineProps<{ message: string }>()
 
 const isOnline = useOnlineStatus()
 </script>
 
 <template>
   <Transition name="toast">
-    <div v-if="!isOnline" class="offline" role="status">
-      <BaseIcon name="wifi-off" :size="16" />
-      <span>You're offline — viewing the cached experience.</span>
-    </div>
+    <BaseBanner v-if="!isOnline" class="offline">{{ message }}</BaseBanner>
   </Transition>
 </template>
 
@@ -20,15 +19,8 @@ const isOnline = useOnlineStatus()
   left: 50%;
   bottom: var(--space-5);
   z-index: var(--z-overlay);
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  padding: var(--space-3) var(--space-5);
-  border: 1px solid var(--color-border-default);
-  border-radius: var(--radius-pill);
-  background: var(--color-surface-2);
-  box-shadow: var(--shadow-lg);
-  font-size: var(--text-sm);
+  width: max-content;
+  max-width: calc(100% - var(--space-6));
   transform: translateX(-50%);
 }
 

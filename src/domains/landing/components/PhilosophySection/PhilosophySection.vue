@@ -1,10 +1,13 @@
 <script setup lang="ts">
 import BaseContainer from '@/shared/components/layout/BaseContainer.vue'
 import RevealBlock from '@/shared/components/ui/RevealBlock.vue'
-import { philosophy } from '../../constants/philosophy'
+import BaseBlockquote from '@/shared/components/ui/BaseBlockquote.vue'
+import { useLandingContent } from '../../composables/useLandingContent'
 import { SECTION_ID } from '../../constants/section-ids'
 
 const REVEAL_STAGGER_MS = 100
+
+const { content } = useLandingContent()
 </script>
 
 <template>
@@ -15,21 +18,23 @@ const REVEAL_STAGGER_MS = 100
   >
     <BaseContainer class="philosophy__inner">
       <RevealBlock class="philosophy__lead">
-        <p class="section__eyebrow">{{ philosophy.eyebrow }}</p>
+        <p class="section__eyebrow">{{ content.philosophy.eyebrow }}</p>
         <h2 id="philosophy-title" class="philosophy__title">
-          <span class="text-gradient">{{ philosophy.headlineLead }}</span>
-          <span class="text-serif text-accent">{{ philosophy.headlineAccent }}</span>
+          <span class="text-gradient">{{ content.philosophy.headlineLead }}</span>
+          <span class="text-serif text-accent">{{ content.philosophy.headlineAccent }}</span>
         </h2>
       </RevealBlock>
 
       <div class="philosophy__body">
-        <RevealBlock tag="p" class="philosophy__statement" :delay="REVEAL_STAGGER_MS">
-          {{ philosophy.statement }}
+        <RevealBlock class="philosophy__statement" :delay="REVEAL_STAGGER_MS">
+          <BaseBlockquote :cite="content.philosophy.statementCite">
+            {{ content.philosophy.statement }}
+          </BaseBlockquote>
         </RevealBlock>
 
         <ol class="philosophy__principles">
           <RevealBlock
-            v-for="(principle, index) in philosophy.principles"
+            v-for="(principle, index) in content.philosophy.principles"
             :key="principle.title"
             tag="li"
             class="principle"
@@ -72,10 +77,6 @@ const REVEAL_STAGGER_MS = 100
 
 .philosophy__statement {
   max-width: 34rem;
-  font-size: var(--text-2xl);
-  line-height: 1.4;
-  letter-spacing: -0.02em;
-  color: var(--color-text-primary);
 }
 
 .principle {

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import BaseBadge from '@/shared/components/ui/BaseBadge.vue'
 import type { Technology } from '../../types/content'
 
 defineProps<{ technology: Technology; index: number }>()
@@ -13,7 +14,9 @@ defineProps<{ technology: Technology; index: number }>()
     </div>
     <p class="tech__description">{{ technology.description }}</p>
     <ul class="tech__tags">
-      <li v-for="tag in technology.tags" :key="tag" class="tech__tag">{{ tag }}</li>
+      <li v-for="tag in technology.tags" :key="tag">
+        <BaseBadge mono>{{ tag }}</BaseBadge>
+      </li>
     </ul>
   </article>
 </template>
@@ -62,15 +65,6 @@ defineProps<{ technology: Technology; index: number }>()
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
-}
-
-.tech__tag {
-  padding: 0.25rem 0.7rem;
-  border: 1px solid var(--color-border-default);
-  border-radius: var(--radius-pill);
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  color: var(--color-text-secondary);
 }
 
 @media (min-width: 64rem) {

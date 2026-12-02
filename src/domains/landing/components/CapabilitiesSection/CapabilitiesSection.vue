@@ -1,31 +1,26 @@
 <script setup lang="ts">
 import BaseContainer from '@/shared/components/layout/BaseContainer.vue'
 import RevealBlock from '@/shared/components/ui/RevealBlock.vue'
-import SectionHeader from '@/shared/components/ui/SectionHeader.vue'
-import { capabilities } from '../../constants/capabilities'
+import { useLandingContent } from '../../composables/useLandingContent'
+import SectionHeading from '../SectionHeading/SectionHeading.vue'
 import { SECTION_ID } from '../../constants/section-ids'
 import CapabilityCard from './CapabilityCard.vue'
 
 const REVEAL_STAGGER_MS = 80
+
+const { content } = useLandingContent()
 </script>
 
 <template>
   <section :id="SECTION_ID.capabilities" class="section" aria-labelledby="capabilities-title">
     <BaseContainer class="capabilities">
       <RevealBlock>
-        <SectionHeader
-          eyebrow="02 — Capabilities"
-          heading-id="capabilities-title"
-          description="Six disciplines, one standard of excellence. Each engineered to strengthen the others."
-        >
-          <span class="text-gradient">Built for what</span>
-          <span class="text-serif text-accent"> comes next.</span>
-        </SectionHeader>
+        <SectionHeading heading-id="capabilities-title" :heading="content.capabilities.heading" />
       </RevealBlock>
 
       <ul class="capabilities__grid">
         <RevealBlock
-          v-for="(capability, index) in capabilities"
+          v-for="(capability, index) in content.capabilities.items"
           :key="capability.id"
           tag="li"
           :delay="(index % 3) * REVEAL_STAGGER_MS"

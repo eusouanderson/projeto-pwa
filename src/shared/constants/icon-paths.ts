@@ -29,4 +29,9 @@ export const ICON_PATHS: Record<IconName, readonly string[]> = {
     'M19 12.9a10 10 0 0 0-2.4-1.8',
     'M12 20h.01',
   ],
+  search: ['M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14z', 'M20 20l-4-4'],
+  'chevron-down': ['M6 9l6 6 6-6'],
+  copy: ['M9 9h11v11H9z', 'M5 15V4h11'],
+  check: ['M5 12.5l4.5 4.5L19 7.5'],
+  info: ['M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z', 'M12 11v5', 'M12 8h.01'],
 }

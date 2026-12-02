@@ -1,30 +1,25 @@
 <script setup lang="ts">
 import BaseContainer from '@/shared/components/layout/BaseContainer.vue'
 import RevealBlock from '@/shared/components/ui/RevealBlock.vue'
-import SectionHeader from '@/shared/components/ui/SectionHeader.vue'
-import { processSteps } from '../../constants/process'
+import { useLandingContent } from '../../composables/useLandingContent'
+import SectionHeading from '../SectionHeading/SectionHeading.vue'
 import { SECTION_ID } from '../../constants/section-ids'
 
 const REVEAL_STAGGER_MS = 90
+
+const { content } = useLandingContent()
 </script>
 
 <template>
   <section :id="SECTION_ID.process" class="section" aria-labelledby="process-title">
     <BaseContainer class="process">
       <RevealBlock>
-        <SectionHeader
-          eyebrow="04 — Process"
-          heading-id="process-title"
-          description="A disciplined path from first question to continuous evolution."
-        >
-          <span class="text-gradient">From intent to</span>
-          <span class="text-serif text-accent"> intelligence.</span>
-        </SectionHeader>
+        <SectionHeading heading-id="process-title" :heading="content.process.heading" />
       </RevealBlock>
 
       <ol class="process__steps">
         <RevealBlock
-          v-for="(step, index) in processSteps"
+          v-for="(step, index) in content.process.steps"
           :key="step.title"
           tag="li"
           class="step"

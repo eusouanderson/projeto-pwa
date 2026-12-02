@@ -1,21 +1,23 @@
 <script setup lang="ts">
 import BaseContainer from '@/shared/components/layout/BaseContainer.vue'
-import { footer } from '../../constants/footer'
-import { navigation } from '../../constants/navigation'
+import { computed } from 'vue'
+import { useLandingContent } from '../../composables/useLandingContent'
 
+const { content } = useLandingContent()
 const currentYear = new Date().getFullYear()
+const legal = computed(() => content.value.footer.legal.replace('{year}', String(currentYear)))
 </script>
 
 <template>
   <footer class="footer">
     <BaseContainer class="footer__inner">
       <div class="footer__brand">
-        <p class="footer__logo">{{ navigation.brand }}</p>
-        <p class="footer__tagline">{{ footer.tagline }}</p>
+        <p class="footer__logo">{{ content.navigation.brand }}</p>
+        <p class="footer__tagline">{{ content.footer.tagline }}</p>
       </div>
 
-      <nav class="footer__columns" aria-label="Footer">
-        <div v-for="column in footer.columns" :key="column.title" class="footer__column">
+      <nav class="footer__columns" :aria-label="content.ui.footerNav">
+        <div v-for="column in content.footer.columns" :key="column.title" class="footer__column">
           <h2 class="footer__heading">{{ column.title }}</h2>
           <ul class="footer__links">
             <li v-for="link in column.links" :key="link.href">
@@ -26,7 +28,7 @@ const currentYear = new Date().getFullYear()
       </nav>
 
       <p class="footer__legal">
-        © {{ currentYear }} Intelligent Web Development. All rights reserved.
+        {{ legal }}
       </p>
     </BaseContainer>
   </footer>

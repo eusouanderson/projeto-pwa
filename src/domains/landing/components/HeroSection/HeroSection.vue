@@ -1,12 +1,15 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 import BaseButton from '@/shared/components/ui/BaseButton.vue'
 import BaseContainer from '@/shared/components/layout/BaseContainer.vue'
 import { usePointerParallax } from '@/shared/composables/usePointerParallax'
-import { hero } from '../../constants/hero'
+import BaseBadge from '@/shared/components/ui/BaseBadge.vue'
+import { useLandingContent } from '../../composables/useLandingContent'
 import { SECTION_ID } from '../../constants/section-ids'
 import HeroBackdrop from './HeroBackdrop.vue'
 
+const { content } = useLandingContent()
+const hero = computed(() => content.value.hero)
 const root = ref<HTMLElement | null>(null)
 usePointerParallax(root)
 </script>
@@ -16,7 +19,7 @@ usePointerParallax(root)
     <HeroBackdrop />
 
     <BaseContainer class="hero__inner">
-      <p class="section__eyebrow hero__eyebrow">{{ hero.eyebrow }}</p>
+      <BaseBadge class="hero__eyebrow" tone="accent" mono dot>{{ hero.eyebrow }}</BaseBadge>
 
       <h1 id="hero-title" class="hero__title">
         <span class="hero__line text-gradient">{{ hero.headlineLead }}</span>
@@ -44,7 +47,7 @@ usePointerParallax(root)
       </dl>
     </BaseContainer>
 
-    <a class="hero__scroll" :href="`#${SECTION_ID.philosophy}`" aria-label="Scroll to content">
+    <a class="hero__scroll" :href="`#${SECTION_ID.philosophy}`" :aria-label="content.ui.scrollHint">
       <span class="hero__scroll-line" />
     </a>
   </section>

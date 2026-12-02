@@ -1,12 +1,16 @@
 <script setup lang="ts">
 import BaseContainer from '@/shared/components/layout/BaseContainer.vue'
 import RevealBlock from '@/shared/components/ui/RevealBlock.vue'
-import SectionHeader from '@/shared/components/ui/SectionHeader.vue'
+import BaseCodeBlock from '@/shared/components/ui/BaseCodeBlock.vue'
+import { useLandingContent } from '../../composables/useLandingContent'
 import { SECTION_ID } from '../../constants/section-ids'
-import { technologies } from '../../constants/technologies'
+import { TECHNOLOGY_SNIPPET } from '../../constants/technology-snippet'
+import SectionHeading from '../SectionHeading/SectionHeading.vue'
 import TechnologyItem from './TechnologyItem.vue'
 
 const REVEAL_STAGGER_MS = 70
+
+const { content } = useLandingContent()
 </script>
 
 <template>
@@ -17,19 +21,12 @@ const REVEAL_STAGGER_MS = 70
   >
     <BaseContainer class="technology__inner">
       <RevealBlock>
-        <SectionHeader
-          eyebrow="03 — Technology"
-          heading-id="technology-title"
-          description="A deliberately small, deeply understood ecosystem — every tool chosen for what it makes possible."
-        >
-          <span class="text-gradient">The ecosystem</span>
-          <span class="text-serif text-accent"> behind the craft.</span>
-        </SectionHeader>
+        <SectionHeading heading-id="technology-title" :heading="content.technology.heading" />
       </RevealBlock>
 
       <ul class="technology__list">
         <RevealBlock
-          v-for="(technology, index) in technologies"
+          v-for="(technology, index) in content.technology.items"
           :key="technology.id"
           tag="li"
           :delay="index * REVEAL_STAGGER_MS"
@@ -37,6 +34,15 @@ const REVEAL_STAGGER_MS = 70
           <TechnologyItem :technology="technology" :index="index" />
         </RevealBlock>
       </ul>
+
+      <RevealBlock class="technology__code">
+        <BaseCodeBlock
+          :code="TECHNOLOGY_SNIPPET.code"
+          :filename="TECHNOLOGY_SNIPPET.filename"
+          :copy-label="content.ui.copy"
+          :copied-label="content.ui.copied"
+        />
+      </RevealBlock>
     </BaseContainer>
   </section>
 </template>
@@ -54,6 +60,10 @@ const REVEAL_STAGGER_MS = 70
   position: relative;
   display: grid;
   gap: var(--space-8);
+}
+
+.technology__code {
+  max-width: 40rem;
 }
 
 .technology__list {
