@@ -19,7 +19,12 @@ const { isOpen, close, toggle } = useMobileMenu()
 <template>
   <header class="nav" :class="{ 'nav--scrolled': isScrolled || isOpen }">
     <BaseContainer class="nav__inner">
-      <a class="nav__brand" :href="`#${SECTION_ID.hero}`" aria-label="INTELLIGENT — back to top" @click="close">
+      <a
+        class="nav__brand"
+        :href="`#${SECTION_ID.hero}`"
+        aria-label="INTELLIGENT — back to top"
+        @click="close"
+      >
         <span class="nav__mark" aria-hidden="true" />
         {{ navigation.brand }}
       </a>

@@ -105,11 +105,7 @@ function nodePosition(index: number, total: number, radius: number) {
   width: min(60vw, 46rem);
   aspect-ratio: 1;
   background: radial-gradient(circle, rgb(109 124 255 / 0.5), transparent 68%);
-  transform: translate3d(
-    calc(var(--parallax-x, 0) * -22px),
-    calc(var(--parallax-y, 0) * -22px),
-    0
-  );
+  transform: translate3d(calc(var(--parallax-x, 0) * -22px), calc(var(--parallax-y, 0) * -22px), 0);
 }
 
 .backdrop__orb--secondary {

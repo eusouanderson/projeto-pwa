@@ -10,5 +10,10 @@
     "noEmit": true,
     "allowImportingTsExtensions": true
   },
-  "include": ["vite.config.ts", "eslint.config.js", "src/infrastructure/pwa/manifest.ts", "src/infrastructure/pwa/manifest.schema.ts"]
+  "include": [
+    "vite.config.ts",
+    "eslint.config.js",
+    "src/infrastructure/pwa/manifest.ts",
+    "src/infrastructure/pwa/manifest.schema.ts"
+  ]
 }

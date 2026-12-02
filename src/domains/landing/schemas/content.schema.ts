@@ -7,9 +7,7 @@ const anchorHrefSchema = z.string().regex(/^#[a-z]+(-[a-z]+)*$/, 'Anchors must b
 export const navigationSchema = z
   .object({
     brand: z.string().min(1),
-    links: z
-      .array(z.object({ sectionId: sectionIdSchema, label: z.string().min(1) }))
-      .min(1),
+    links: z.array(z.object({ sectionId: sectionIdSchema, label: z.string().min(1) })).min(1),
     cta: z.object({ label: z.string().min(1), href: anchorHrefSchema }),
   })
   .refine((nav) => new Set(nav.links.map((l) => l.sectionId)).size === nav.links.length, {
@@ -31,9 +29,7 @@ export const philosophySchema = z.object({
   headlineLead: z.string(),
   headlineAccent: z.string(),
   statement: z.string(),
-  principles: z
-    .array(z.object({ title: z.string(), description: z.string() }))
-    .min(3),
+  principles: z.array(z.object({ title: z.string(), description: z.string() })).min(3),
 })
 
 export const capabilitySchema = z.object({

@@ -16,7 +16,12 @@ export default defineConfig(({ mode }) => {
       VitePWA({
         registerType: 'prompt',
         injectRegister: false,
-        includeAssets: ['favicon.ico', 'icons/icon.svg', 'icons/apple-touch-icon.png', 'offline.html'],
+        includeAssets: [
+          'favicon.ico',
+          'icons/icon.svg',
+          'icons/apple-touch-icon.png',
+          'offline.html',
+        ],
         manifest: { ...webManifest, start_url: base, scope: base, id: base },
         workbox: {
           globPatterns: ['**/*.{js,css,html,svg,png,ico,webmanifest}'],

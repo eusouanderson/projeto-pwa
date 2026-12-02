@@ -25,7 +25,9 @@ const currentYear = new Date().getFullYear()
         </div>
       </nav>
 
-      <p class="footer__legal">© {{ currentYear }} Intelligent Web Development. All rights reserved.</p>
+      <p class="footer__legal">
+        © {{ currentYear }} Intelligent Web Development. All rights reserved.
+      </p>
     </BaseContainer>
   </footer>
 </template>

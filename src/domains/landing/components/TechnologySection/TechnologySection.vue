@@ -10,7 +10,11 @@ const REVEAL_STAGGER_MS = 70
 </script>
 
 <template>
-  <section :id="SECTION_ID.technology" class="section technology" aria-labelledby="technology-title">
+  <section
+    :id="SECTION_ID.technology"
+    class="section technology"
+    aria-labelledby="technology-title"
+  >
     <BaseContainer class="technology__inner">
       <RevealBlock>
         <SectionHeader

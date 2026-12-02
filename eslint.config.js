@@ -17,6 +17,7 @@ export default tseslint.config(
       '@typescript-eslint/no-explicit-any': 'error',
       '@typescript-eslint/consistent-type-imports': 'error',
       'vue/multi-word-component-names': 'error',
+      'vue/require-default-prop': 'off',
     },
   },
   prettier,

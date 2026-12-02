@@ -8,7 +8,11 @@ const REVEAL_STAGGER_MS = 100
 </script>
 
 <template>
-  <section :id="SECTION_ID.philosophy" class="section philosophy" aria-labelledby="philosophy-title">
+  <section
+    :id="SECTION_ID.philosophy"
+    class="section philosophy"
+    aria-labelledby="philosophy-title"
+  >
     <BaseContainer class="philosophy__inner">
       <RevealBlock class="philosophy__lead">
         <p class="section__eyebrow">{{ philosophy.eyebrow }}</p>
