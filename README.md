@@ -1,59 +1,88 @@
 # Intelligent Web Development
 
-A premium, mobile-first PWA landing experience built with **Vue 3 (Composition API) · TypeScript (strict) · Vite · Zod**.
+Landing page PWA premium, _mobile-first_, bilíngue (EN/PT), construída com **Vue 3 · TypeScript (strict) · Vite · Zod**.
+
+🔗 **Online:** https://eusouanderson.github.io/projeto-pwa/
+
+## Destaques
+
+- **PWA completo** — instalável, funciona offline, avisa quando há nova versão.
+- **Bilíngue** — alternância EN/PT com persistência e detecção do idioma do navegador.
+- **Design system próprio** — tokens CSS centralizados e componentes no estilo [Astryx](docs/COMPONENTS.md).
+- **Paleta de comandos** — `Ctrl/⌘ + K` para navegar entre seções e trocar o idioma.
+- **Conteúdo validado em runtime** com Zod; tipos sempre inferidos (`z.infer`).
+- **Acessível** — HTML semântico, navegação por teclado, foco visível, `prefers-reduced-motion`.
+
+## Começando
+
+Requisitos: Node.js 20+ (testado com 22) e npm.
+
+```bash
+npm install
+npm run dev        # servidor de desenvolvimento
+```
+
+> O service worker fica **desativado** no `npm run dev`. Para testar o PWA use `npm run build && npm run preview`.
 
 ## Scripts
 
-| Command             | Purpose                                         |
-| ------------------- | ----------------------------------------------- |
-| `npm run dev`       | Start the dev server                            |
-| `npm run build`     | Type-check (`vue-tsc`) and build for production |
-| `npm run preview`   | Preview the production build (PWA active)       |
-| `npm run lint`      | ESLint (flat config, typed, Vue, Prettier-safe) |
-| `npm run typecheck` | `vue-tsc` + `tsc` for tooling files             |
-| `npm run format`    | Prettier                                        |
+| Comando                | O que faz                                                               |
+| ---------------------- | ----------------------------------------------------------------------- |
+| `npm run dev`          | Servidor de desenvolvimento (Vite)                                      |
+| `npm run build`        | Checagem de tipos (`vue-tsc`) + build de produção                       |
+| `npm run preview`      | Serve o build localmente, com PWA ativo                                 |
+| `npm run typecheck`    | `vue-tsc` (app) + `tsc` (arquivos de configuração)                      |
+| `npm run lint`         | ESLint (flat config, TypeScript, Vue, compatível com Prettier)          |
+| `npm run format`       | Formata o projeto com Prettier                                          |
+| `npm run format:check` | Verifica a formatação sem alterar arquivos                              |
+| `npm run deploy`       | Build + publicação na branch `gh-pages` (veja [Deploy](docs/DEPLOY.md)) |
 
-## Architecture
+## Estrutura
 
 ```
 src/
-├── app/             Composition root: App.vue, main.ts, app-wide providers (PWA lifecycle UI)
-├── domains/
-│   └── landing/     Everything specific to the landing page
-│       ├── components/  One folder per section (Hero, Navigation, Philosophy, Capabilities, Technology, Process, Footer)
-│       ├── composables/ Landing-specific behavior (scroll-spy, mobile menu, card sheen)
-│       ├── schemas/     Zod schemas — runtime contract for all structured content
-│       ├── types/       Types inferred from schemas via z.infer
-│       ├── constants/   Content & config, validated through schemas at load time
-│       └── views/       Page composition (LandingView)
-├── shared/          Domain-agnostic building blocks. Never imports from domains/
-│   ├── components/  ui/ (Button, Icon, SectionHeader, RevealBlock) · layout/ (Container) · feedback/ (OfflineIndicator)
-│   ├── composables/ Generic behavior (useInView, useReducedMotion, usePointerParallax, …)
-│   ├── constants/   Icon path data
-│   ├── types/       Shared types (IconName)
-│   └── utils/       Pure helpers
-├── infrastructure/  Technical integrations
-│   ├── pwa/         Manifest (Zod-validated) and service worker registration
-│   └── configuration/  (reserved for environment/runtime config)
-└── styles/          Global CSS: abstracts/tokens.css (design tokens), base/, components/, utilities/
-public/              Static assets: icons, favicon, offline.html
-.github/workflows/   GitHub Pages deployment
+├── app/              Raiz da aplicação: App.vue, main.ts, providers globais (PWA)
+├── domains/landing/  Tudo que é específico da landing page
+│   ├── components/   Uma pasta por seção + SectionHeading e LanguageSwitcher
+│   ├── composables/  Comportamento da landing (conteúdo, scroll-spy, menu, paleta)
+│   ├── constants/    Conteúdo EN/PT, ids de seção, idiomas
+│   ├── schemas/      Schemas Zod do conteúdo
+│   ├── types/        Tipos inferidos dos schemas
+│   └── views/        Composição da página (LandingView)
+├── shared/           Blocos genéricos — nunca importam de domains/
+├── infrastructure/   Integrações técnicas (manifest e service worker)
+└── styles/           CSS global: tokens, reset, tipografia, utilitários
 ```
 
-Dependency direction: `app → domains → shared`, `app → infrastructure`. `shared` depends on nothing in the app.
+Detalhes e regras de dependência em [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
-### Decisions
+## Documentação
 
-- **No Vue Router.** The page is a single scroll experience with anchor navigation; a router would add weight without value. Add it under `app/router/` if multi-page routing is introduced.
-- **Zod** validates the content collections, navigation integrity (unique ids, valid anchors, valid icon names) and the PWA manifest. Types are always inferred (`z.infer`).
-- **No font downloads.** A refined system font stack keeps the page fast and fully offline-capable.
-- **Design tokens** live in `src/styles/abstracts/tokens.css`; components consume only tokens.
-- **Motion** respects `prefers-reduced-motion`; parallax is pointer/scroll-driven through CSS variables, rAF-throttled.
+| Documento                              | Conteúdo                                                       |
+| -------------------------------------- | -------------------------------------------------------------- |
+| [Arquitetura](docs/ARCHITECTURE.md)    | Camadas, regras de dependência, decisões e fluxo de dados      |
+| [Design System](docs/DESIGN-SYSTEM.md) | Tokens, tipografia, espaçamento, movimento, acessibilidade     |
+| [Componentes](docs/COMPONENTS.md)      | Catálogo de componentes compartilhados e da landing, com props |
+| [Internacionalização](docs/I18N.md)    | Como funciona a tradução e como adicionar textos/idiomas       |
+| [PWA](docs/PWA.md)                     | Manifest, service worker, cache, offline e atualização         |
+| [Deploy](docs/DEPLOY.md)               | GitHub Pages: manual (`npm run deploy`) e via Actions          |
 
-## PWA
+## Qualidade
 
-`vite-plugin-pwa` (Workbox `generateSW`) precaches the app shell, serves `index.html` for navigations, uses cache-first with expiration for images and fonts, and prompts the user when an update is available. `public/offline.html` is precached as a standalone offline page. The manifest provides `any` and `maskable` icons for installability.
+- TypeScript em modo `strict` + `noUncheckedIndexedAccess` + `exactOptionalPropertyTypes`.
+- `any` é proibido pelo ESLint (`@typescript-eslint/no-explicit-any`).
+- Imports de tipos obrigatoriamente com `import type`.
+- O workflow de CI (`.github/workflows/deploy.yml`) roda lint, formatação, tipos e build antes de publicar.
 
-## Deployment (GitHub Pages)
+## Dependências e justificativas
 
-`.github/workflows/deploy.yml` lints, type-checks, builds with `BASE_PATH=/<repo>/` and deploys on every push to `main`. `404.html` is a copy of `index.html` so unknown paths load the app shell. In repository settings, set **Pages → Source → GitHub Actions**. For a user/org site or custom domain, set `BASE_PATH=/`.
+| Pacote                         | Por quê                                                |
+| ------------------------------ | ------------------------------------------------------ |
+| `vue`                          | Framework de UI (Composition API)                      |
+| `zod`                          | Validação em runtime do conteúdo e do manifest + tipos |
+| `vite`, `@vitejs/plugin-vue`   | Build e dev server                                     |
+| `vite-plugin-pwa`              | Manifest, service worker (Workbox) e registro          |
+| `typescript`, `vue-tsc`        | Tipagem estrita, inclusive dentro dos `.vue`           |
+| `eslint` + plugins, `prettier` | Qualidade e formatação                                 |
+
+Sem Vue Router (página única com âncoras) e sem `vue-i18n` (tradução simples e tipada, ver [I18N](docs/I18N.md)).
