@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Offline — Intelligent</title>
+    <style>
+      :root { color-scheme: dark; }
+      body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 2rem;
+        background: radial-gradient(60rem 40rem at 50% -10%, #1b1d3a 0%, #0a0a0d 60%);
+        color: #f4f4f1; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; text-align: center; }
+      main { max-width: 32rem; }
+      small { letter-spacing: .24em; text-transform: uppercase; color: #8c8fff; font-size: .75rem; }
+      h1 { font-size: clamp(2rem, 6vw, 3rem); letter-spacing: -.03em; margin: 1rem 0; font-weight: 600; }
+      p { color: #a1a1aa; line-height: 1.6; }
+      button { margin-top: 1.5rem; padding: .85rem 1.6rem; border-radius: 999px; border: 1px solid #2a2a33;
+        background: #f4f4f1; color: #0a0a0d; font: inherit; font-weight: 600; cursor: pointer; }
+      button:focus-visible { outline: 2px solid #8c8fff; outline-offset: 3px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <small>Intelligent</small>
+      <h1>You're offline.</h1>
+      <p>This page hasn't been cached yet. Reconnect to the network and try again — everything you've already visited remains available.</p>
+      <button type="button" onclick="location.reload()">Try again</button>
+    </main>
+  </body>
+</html>
