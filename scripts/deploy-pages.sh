@@ -17,4 +17,5 @@ git init -q -b gh-pages
 git add -A
 git commit -qm "deploy: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
 git push -f "$REPO_URL" gh-pages
-echo "Publicado: https://$(git config --get user.name 2>/dev/null || echo '<usuario>').github.io/${REPO_NAME}/"
+OWNER="$(echo "$REPO_URL" | sed -E 's#.*[:/]([^/]+)/[^/]+$#\1#')"
+echo "Publicado: https://${OWNER}.github.io/${REPO_NAME}/"
